@@ -1,0 +1,55 @@
+{
+  "title": "mini_jobs",
+  "type": "object",
+  "create_only": true,
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "project": {
+      "type": "string"
+    },
+    "started": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "status": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "string",
+      "format": "text"
+    },
+    "result": {
+      "type": "string",
+      "format": "text"
+    },
+    "version": {
+      "type": "integer"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "System-managed owner user ID"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "read_only": true
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "read_only": true
+    }
+  },
+  "required": [
+    "id",
+    "project",
+    "started",
+    "status",
+    "payload",
+    "result",
+    "version",
+    "user_id"
+  ]
+}

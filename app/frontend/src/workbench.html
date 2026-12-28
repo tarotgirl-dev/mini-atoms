@@ -1,0 +1,70 @@
+
+<header>
+  <button class="brand" data-action="home" title="返回首页"><img src="/mark.svg" alt="">Mini Atoms</button>
+  <div id="projectTitle" hidden></div>
+  <div class="spacer"></div>
+  <button data-action="home" class="new" aria-label="新建项目" title="新建项目" hidden><i data-icon="plus"></i><span>新建项目</span></button>
+  <button data-action="projects" class="recent"><i data-icon="history"></i>最近项目</button>
+  <button class="icon help" data-action="help" aria-label="使用说明" title="使用说明"><i data-icon="help"></i></button>
+</header>
+<main id="home">
+  <div id="waves" aria-hidden="true"></div>
+  <section class="intro">
+    <h1>让想法变成<span>可交互的网页</span></h1>
+    <p>用一句话描述你的想法，AI 帮你写代码、生成网页，随时对话修改。</p>
+    <div id="start"></div>
+    <section class="ideas">
+      <div class="row"><h2><i data-icon="bulb"></i>试试这些灵感</h2><div class="spacer"></div><button data-action="shuffle"><i data-icon="refresh"></i>换一批</button></div>
+      <div id="examples"></div>
+    </section>
+  </section>
+</main>
+<main id="studio" hidden>
+  <div class="mobile"><button data-action="chat">对话</button><button data-action="view">作品</button></div>
+  <aside>
+    <div class="toolbar"><strong><i data-icon="chat"></i>创作对话</strong><span class="spacer"></span><span id="saved"></span></div>
+    <div id="messages" aria-live="polite"></div>
+    <div id="edit"></div>
+  </aside>
+  <section id="viewer">
+    <div class="toolbar">
+      <nav><button data-tab="preview"><i data-icon="screen"></i>预览</button><button data-tab="code"><i data-icon="code"></i>代码</button></nav>
+      <div class="spacer"></div>
+      <button data-action="pick" aria-label="框选反馈" aria-pressed="false" title="在预览中框选区域并反馈">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3M12 3h1m4 0h2a2 2 0 0 1 2 2v3M3 12v1m0 4v2a2 2 0 0 0 2 2h3M11 11l10 4-4.4 1.6L15 21zM17 17l4 4"/>
+        </svg>
+        <span>框选<span class="pick-label">反馈</span></span>
+      </button>
+      <button class="icon" data-action="reload" title="重载预览" aria-label="重载预览"><i data-icon="refresh"></i></button>
+      <button data-action="copy" hidden><i data-icon="copy"></i>复制</button>
+      <button data-action="versions"><i data-icon="history"></i><span id="versionLabel">版本</span></button>
+      <button type="button" data-action="download" aria-label="下载 HTML" title="下载 HTML" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+        <span>下载 HTML</span>
+      </button>
+    </div>
+    <div id="past" hidden><span></span><div class="spacer"></div><button data-action="latest">返回当前</button><button class="primary" data-action="restore">恢复为新版</button></div>
+    <div id="pick-help" role="status" hidden>拖动框选区域，或点选一个元素。按 Esc 退出。</div>
+
+    <div id="content">
+      <div id="empty"><img src="/mark.svg" alt=""><strong>等待生成网页</strong><p>生成并检查通过后，网页会显示在这里</p></div>
+      <div id="preview"></div>
+      <div id="editor" hidden>
+        <div id="tree"><strong>项目文件</strong><div id="files"></div></div>
+        <div id="source"><div id="filename"></div><pre id="code" tabindex="0"></pre></div>
+      </div>
+    </div>
+    <footer><i data-icon="shield"></i><span id="storage"></span><div class="spacer"></div></footer>
+  </section>
+</main>
+<form id="composer">
+  <textarea aria-label="描述需求" maxlength="3000" required placeholder="描述你想创建的网页或应用…"></textarea>
+  <div class="row">
+    <button type="button" data-action="help" class="model" aria-label="gpt-5.4 使用说明"><i data-icon="terminal"></i><span id="provider">gpt-5.4</span></button>
+    <div class="spacer"></div>
+    <button id="send" class="primary">开始生成<i data-icon="arrow"></i></button>
+  </div>
+</form>
+<dialog id="workbenchDialog" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><div class="spacer"></div><button data-action="close" class="icon" aria-label="关闭"><i data-icon="close"></i></button></div><div id="dialogBody"></div></dialog>
+<div role="status" id="notice" hidden></div>
